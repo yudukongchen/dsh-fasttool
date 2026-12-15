@@ -41,12 +41,12 @@ Windows x64 的 `npm run build` 还会准备固定版本的 ShellCheck。已有�
 先构建并执行 `npm pack`，再用目标应用自带的官方 DSH CLI 安装本地包。下面用 `web` profile 举例：
 
 ```console
-dsh plugin --profile web add E:/Game/github/dsh-fasttool/dsh-fasttool-0.2.0.tgz
+dsh plugin --profile web add E:/Game/github/dsh-fasttool/dsh-fasttool-0.2.1.tgz
 ```
 
 桌面版应使用桌面应用自带的 CLI，并选择 `desktop` profile。按应用提示重载插件或重启。当前仓库没有发布到 npm，因此不能直接从 npm 市场安装。
 
-本地包是否能被目标 DSH 版本的插件管理器接受，需要在目标应用中确认；自动化测试覆盖插件与 DSH `0.2.0-rc.2` 注册表的组合。
+0.2.1 适配 DSH 0.3.0-rc.2。宿主已移除 `tools.schemas()`，插件随工具注册共享提示词，由宿主按当前作用域决定是否显示。`promptPolicy: false` 可关闭提示词。2026 年 12 月 15 日，17 项单测、7 项运行时测试和 3 项宿主集成测试通过。集成测试使用 Native 注册表，尚未实测 PTC 会话。
 
 在插件配置行中可设置：
 

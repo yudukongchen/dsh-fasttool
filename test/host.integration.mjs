@@ -4,6 +4,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { Context } from '@deepseek-ai/cordis'
+import { SessionDataService } from '@deepseek-ai/dsh-session-data'
+import SessionProjection from '@deepseek-ai/dsh-session-projection'
+import * as NativeRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import * as plugin from '../lib/index.js'
@@ -12,7 +15,7 @@ import { resolveConfig } from '../lib/config.js'
 import { resolveBinary } from '../lib/binary.js'
 import { FastToolSurface, TOOL_NAMES } from '../lib/tools.js'
 
-const names = ctx => ctx.get('tools').schemas().map(tool => tool.name).sort()
+const names = ctx => ctx.get('tools').getAll().map(tool => tool.name).sort()
 async function waitFor(condition, timeoutMs = 10_000) {
   const deadline = Date.now() + timeoutMs
   while (!condition()) {
@@ -30,8 +33,11 @@ await test('real DSH registration, session directories, prompts, foreign tools, 
   try {
     fs.writeFileSync(path.join(cwd, 'sample.txt'), 'first session\n')
     fs.writeFileSync(path.join(second, 'sample.txt'), 'second session\n')
+    await ctx.plugin(SessionDataService)
+    await ctx.plugin(SessionProjection)
     await ctx.plugin(SystemPrompt, {})
-    await ctx.plugin(ToolRuntime, { mode: 'native' })
+    await ctx.plugin(ToolRuntime, {})
+    await ctx.plugin(NativeRegistry)
     const foreign = { name: 'foreign', description: 'Foreign tool', parameters: { type: 'object', properties: {} },
       output: { schema: { type: 'object' }, render: () => [] }, execute: async () => ({}) }
     await ctx.plugin({ inject: ['tools'], apply(inner) { inner.tools.register(foreign) } })
@@ -55,8 +61,8 @@ await test('real DSH registration, session directories, prompts, foreign tools, 
     assert.match(secondRead, /second session/)
     const assembly = await ctx.get('systemPrompt').assemble({})
     assert.ok(assembly.sections.some(section => section.name === plugin.PROMPT_SECTION && section.text.includes('fast-grep')))
-    // SDK presentation must accept hyphenated public tool names too.
-    assert.equal(ctx.get('tools').sdkSchemas().filter(schema => PUBLIC_TOOL_NAMES.includes(schema.name)).length, 4)
+    // Check the schemas exposed to the model, including hyphenated names.
+    assert.equal(assembly.tools.filter(schema => PUBLIC_TOOL_NAMES.includes(schema.name)).length, 4)
     await fiber.dispose()
     assert.deepEqual(names(ctx), ['foreign'])
     const after = await ctx.get('systemPrompt').assemble({})

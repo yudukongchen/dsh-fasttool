@@ -3,7 +3,7 @@
   "manifestVersion": "0.15",
   "id": "dsh-fasttool",
   "name": "dsh-fasttool",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT AND Apache-2.0 AND GPL-3.0-or-later",
   "facets": {
     "host": {

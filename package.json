@@ -1,6 +1,6 @@
 {
   "name": "dsh-fasttool",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read-only FastCtx file tools and ShellCheck script diagnostics for DSH",
   "type": "module",
   "license": "MIT AND Apache-2.0 AND GPL-3.0-or-later",
@@ -61,8 +61,8 @@
     "build:shellcheck": "node scripts/build-shellcheck.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh": "^0.2.0-rc.2"
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh": "^0.3.0-rc.2"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -73,10 +73,13 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.4",
-    "@deepseek-ai/dsh-scope": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-system-prompt": "0.2.0-rc.2",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-session-projection": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-tool-registry-native": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
     "@dsh-std/manifest": "0.1.1-rc.3",
     "yaml": "^2.9.1"
   },
